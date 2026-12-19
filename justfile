@@ -9,6 +9,9 @@ PACKAGE_CMD := "./cmd/" + PACKAGE
 cli_docs := "bin/go-cli-docs"
 cli_pack := "bin/go-cli-package"
 
+default:
+	@just --choose
+
 _install-docs:
 	@if [ ! -f ./bin/go-cli-docs ]; then \
 		echo "📥 Installing go-cli-docs..."; \
