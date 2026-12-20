@@ -44,12 +44,21 @@ dev-build:
 	go build -gcflags "all=-N -l" -o {{PACKAGE_BIN}} {{PACKAGE_CMD}}
 
 # Install local build globally
-install:
-	install -m 0755 {{PACKAGE_BIN}} /usr/local/bin/{{PACKAGE}}
+install: build
+	@dest=/usr/local/bin/{{PACKAGE}}; \
+	if [ -w "$(dirname $dest)" ] && { [ ! -e "$dest" ] || [ -w "$dest" ]; }; then \
+		install -m 0755 {{PACKAGE_BIN}} "$dest"; \
+	else \
+		echo "🔐 $dest needs elevated permissions, using sudo"; \
+		sudo install -m 0755 {{PACKAGE_BIN}} "$dest"; \
+	fi; \
+	echo "✅ Installed $dest"
 
 # Uninstall local build globally
 uninstall:
-	rm -f /usr/local/bin/{{PACKAGE}}
+	@dest=/usr/local/bin/{{PACKAGE}}; \
+	if [ -w "$(dirname $dest)" ]; then rm -f "$dest"; else sudo rm -f "$dest"; fi; \
+	echo "🗑️  Removed $dest"
 
 test:
 	go test ./...
