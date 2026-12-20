@@ -1,9 +1,9 @@
 ---
 title: go-cli-template
-description: short
+description: A generic CLI tool template
 ---
 
-A generic CLI tool template built with Go, Cobra, and Bubble Tea. This template provides a foundation for building interactive command-line applications with a clean architecture and modern UI components.
+A generic CLI tool template
 
 ## Usage
 

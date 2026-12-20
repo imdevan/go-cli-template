@@ -8,6 +8,10 @@ import sidebar from './sidebar.mjs';
 export default defineConfig({
 	site: config.url,
 	base: config.basePath,
+	// Starlight >= 0.43 defaults to Astro's "attribute" strategy, which raises the
+	// specificity of Starlight's component styles. Keep "where" so unscoped rules
+	// in src/styles/custom.css continue to override Starlight defaults.
+	scopedStyleStrategy: 'where',
 	integrations: [
 		starlight({
 			title: config.title,

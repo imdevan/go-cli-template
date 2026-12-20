@@ -18,8 +18,8 @@ go-cli-template config init
 
 | Flag | Type | Description |
 |------|------|-------------|
-| -f, --force | bool | overwrite existing config |
 | -e, --editor | bool | open config in editor after creation |
+| -f, --force | bool | overwrite existing config |
 
 
 ## Source
